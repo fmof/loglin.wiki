@@ -11,7 +11,15 @@ There is a standard file format. Each lesson needs three files:
 The system injects the instruction HTML directly into the page. Therefore, instructions.html should be a partial HTML page, e.g., the top-level node is typically a `<div>`.
 
 ### `observations`
-The observations file has five columns: a count, a position, a context in which it appears, features and visualization instructions. Positions are given as `(row,column)` pairs (0-indexed). Here are the first two lines from lessons/1/observations:
+The observations file has five tab-separated columns:
+
+1. a count, 
+2. a `(row,column)` position (0-indexed), 
+3. a conditioning context in which it appears, 
+4. features, and 
+5. visualization instructions. 
+
+This file provides a "multinomial" view: each different object Positions are given as  pairs (0-indexed). Here are the first two lines from lessons/1/observations:
 
 ```
 count   position        context features        visualization
