@@ -1,0 +1,32 @@
+## Naming Lessons
+
+## Defining Lesson Material
+There is a standard file format. Each lesson needs three files:
+
+1. `instructions.html`: what students should expect/try to do in this lesson
+2. `observations`: a tab-separated listing of type-level observations, including counts of that type and which features fire
+3. `settings:` a tab-separated listing of features and their optimal values
+
+### `instructions.html`
+The system injects the instruction HTML directly into the page. Therefore, instructions.html should be a partial HTML page, e.g., the top-level node is typically a `<div>`.
+
+### `observations`
+The observations file has five columns: a count, a position, a context in which it appears, features and visualization instructions. Positions are given as `(row,column)` pairs (0-indexed). Here are the first two lines from lessons/1/observations:
+
+```
+count   position        context features        visualization
+30      0,0             circle,solid    shape=circle,fill=solid
+15      0,1             circle  shape=circle,fill=striped
+```
+
+The first line says that 30 instances of a `solid circle` (visualization) should appear in the first row and column (position = `0,0`). Both the `circle` and `solid` features fire. In contrast, the second line says that 15 instances of a `striped circle` should appear to the right of the solid circles (first row, second column; position = `0,1`).
+
+Here the context column is empty
+
+### `settings`
+
+```
+context feature value
+        circle  1.1003734519487993
+        solid   0.6932745934710376
+```
