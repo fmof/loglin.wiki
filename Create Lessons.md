@@ -31,7 +31,7 @@ The observations file has five **tab-separated** columns:
 1. a count, 
 2. a `(row,column)` position (0-indexed), 
 3. a conditioning context, possibly empty, in which it appears,
-4. features, and 
+4. a comma-separated list of features, and 
 5. visualization instructions. 
 
 Each conditioning context `X` defines a separate distribution `P(. | X)`. An empty conditioning context corresponds to a globally normalized models: all observations are governed by `P(. | [no context]) = P(.)`.
@@ -58,12 +58,27 @@ For contrast, here is a sample `observations` fragment for a conditionally-norma
     5	0,0	solid circle	triangle,solid,triangle & solid,same fill	shape=triangle,fill=solid
     ...
 
-The fragment here defines three separate conditional distributions: `P(. | solid triangle)` (first two lines), `P(. | hollow triangle)` (next two), and `P(. | solid circle)` (last line). In the `solid triangle` context, we observe 29 solid triangles and 33 striped triangles (among others in the actual lesson); in the `hollow triangle` context, we observe 2 striped squares and 0 hollow squares; and in the `solid circle` context, we observe 5 solid triangles.
+The fragment here defines three separate conditional distributions: `P(. | solid triangle)` (first two lines), `P(. | hollow triangle)` (next two), and `P(. | solid circle)` (last line). In the `solid triangle` context, we observe 29 solid triangles and 33 striped triangles; in the `hollow triangle` context, we observe 2 striped squares and 0 hollow squares; and in the `solid circle` context, we observe 5 solid triangles. (In the actual lesson, we observe both more contexts and outcomes per context.)
+
+This example also demonstrates how feature names may contain any (ASCII) character except for tabs and commas.
 
 ### `theta`
 
-```
-context feature value
-        circle  1.1003734519487993
-        solid   0.6932745934710376
-```
+The `theta` file describes which features _to show to the user_. Like `observations`, this file is **tab-separated**. The three columns are:
+
+1. context
+2. feature, the name of the feature, and
+3. value, the true or optimal of this feature.
+
+For example, here's the `theta` file for [lesson 1](https://github.com/fmof/loglin/blob/master/lessons/1/theta):
+
+    context feature value
+            circle  1.1003734519487993
+            solid   0.6932745934710376
+
+The file format is anachronistic, and I haven't had the time to update the Javascript back-end. 
+
+* The context column should always be empty. This empty context is how _back-off_ is implemented.
+* The value column gives the "true" weights for each feature. Because we initially generated a number of the lessons from a maxent model, with known weights, I originally included this column as a "shortcut". However, as I said in [issue 22](https://github.com/fmof/loglin/issues/22), we should be to automatically find the weights given the counts. That said, this column _is still used to display the "correct" value_ on the gradient bar.
+
+This therefore, the features listed here are a subset of all features listed in the "features" column of the `observations` file. 
