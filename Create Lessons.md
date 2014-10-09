@@ -8,7 +8,22 @@ There is a standard file format. Each lesson needs three files:
 3. `theta:` a tab-separated listing of features and their optimal values
 
 ### `instructions.html`
-The system injects the instruction HTML directly into the page. Therefore, instructions.html should be a partial HTML page, e.g., the top-level node is typically a `<div>`.
+The system injects the instruction HTML directly into the page. Therefore, instructions.html should be a partial HTML page, e.g., the top-level node is typically a `<div>`. Here is the first bit from [lessons/1/instructions.html](https://github.com/fmof/loglin/blob/master/lessons/1/instructions.html):
+
+```html
+<div id="welcome" class="showable_instructions">
+  <p>Welcome!  This interactive visualization will help you understand
+  the popular technique of log-linear modeling.</p>
+</div>
+
+<div id="p1" class="showable_instructions">
+  <p><b>Try it out:</b> The sliders below control the parameters ("weights") of a log-linear model.
+    When you increase the <code>circle</code> weight, which filled shapes get
+    bigger?  Which ones get smaller?</p>
+</div>
+```
+
+It is not necessary to set `id` or `class` attributes on HTML tags. However, you may wish to include them in order to further customize the tutorial: because the instructions are injected directly into the page, any embedded Javascript or CSS will apply.
 
 ### `observations`
 The observations file has five **tab-separated** columns:
