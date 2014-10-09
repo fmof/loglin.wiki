@@ -79,6 +79,6 @@ For example, here's the `theta` file for [lesson 1](https://github.com/fmof/logl
 The file format is anachronistic, and I haven't had the time to update the Javascript back-end. 
 
 * The context column should always be empty. This empty context is how _back-off_ is implemented.
-* The value column gives the "true" weights for each feature. Because we initially generated a number of the lessons from a maxent model, with known weights, I originally included this column as a "shortcut". However, as I said in [issue 22](https://github.com/fmof/loglin/issues/22), we should be to automatically find the weights given the counts. That said, this column _is still used to display the "correct" value_ on the gradient bar.
+* The value column gives the "true" weights for each feature. Because we initially generated a number of the lessons from a maxent model, with known weights, I originally included this column as a "shortcut". However, as I said in [issue 22](https://github.com/fmof/loglin/issues/22), we should be to automatically find the weights given the counts. That said, this column _is still used_ to **generate new examples** (when you change the textbox value of `N = `, the number of observations in a context).
 
 This therefore, the features listed here are a subset of all features listed in the "features" column of the `observations` file. 
