@@ -11,39 +11,39 @@ There is a standard file format. Each lesson needs three files:
 The system injects the instruction HTML directly into the page. Therefore, instructions.html should be a partial HTML page, e.g., the top-level node is typically a `<div>`.
 
 ### `observations`
-The observations file has five tab-separated columns:
+The observations file has five **tab-separated** columns:
 
 1. a count, 
 2. a `(row,column)` position (0-indexed), 
-3. a conditioning context in which it appears (may be empty for globally normalized models), 
+3. a conditioning context, possibly empty, in which it appears,
 4. features, and 
 5. visualization instructions. 
+
+Each conditioning context `X` defines a separate distribution `P(. | X)`. An empty conditioning context corresponds to a globally normalized models: all observations are governed by `P(. | [no context]) = P(.)`.
 
 This file provides a "conditional multinomial" view: each different _type_ of object is listed once, per conditioning context, with an associated count. Positions are given as  pairs (0-indexed). Here are the first two lines from [lessons/1/observations](https://github.com/fmof/loglin/blob/master/lessons/1/observations), which describes a globally normalized model:
 
     count	position	context	features	visualization
     30	0,0		circle,solid	shape=circle,fill=solid
     15	0,1		circle	shape=circle,fill=striped
-    10	1,0		solid	shape=triangle,fill=solid
-    5	1,1			shape=triangle,fill=striped
 
 
 The first line says that 30 instances of a `solid circle` (visualization) should appear in the first row and column (position = `0,0`). Both the `circle` and `solid` features fire. In contrast, the second line says that 15 instances of a `striped circle` should appear to the right of the solid circles (first row, second column; position = `0,1`).
 
 Here the context column is empty; however, there still need to be four tabs per line.
 
-For contrast, here is a sample `observations` file for a conditionally-normalized model (from [lessons/13/observations](https://github.com/fmof/loglin/blob/master/lessons/13/observations)):
-
+For contrast, here is a sample `observations` fragment for a conditionally-normalized model (from [lessons/16/observations](https://github.com/fmof/loglin/blob/master/lessons/16/observations)) mimicking a bigram "shape model":
 
     count	position	context	features	visualization
-    4	0,0	triangle	solid	shape=triangle,fill=solid
-    5	0,1	triangle	striped	shape=triangle,fill=striped
-    6	0,2	triangle	hollow	shape=triangle,fill=hollow
-    100	0,0	circle	solid	shape=circle,fill=solid
-    0	0,0	pentagon	solid	shape=pentagon,fill=solid
-    0	0,1	pentagon	striped	shape=pentagon,fill=striped
-    0	0,2	pentagon	hollow	shape=pentagon,fill=hollow
+    29	0,0	solid triangle	triangle,solid,triangle & solid,same event,same shape,same fill	shape=triangle,fill=solid
+    33	0,1	solid triangle	triangle,striped,triangle & striped,same shape	shape=triangle,fill=striped
+    ...
+    2	2,1	hollow triangle	square,striped,square & striped	shape=square,fill=striped
+    0	2,2	hollow triangle	square,hollow,square & hollow,same fill	shape=square,fill=hollow
+    5	0,0	solid circle	triangle,solid,triangle & solid,same fill	shape=triangle,fill=solid
+    ...
 
+The fragment here defines three separate conditional distributions: `P(. | solid triangle)` (first two lines), `P(. | hollow triangle)` (next two), and `P(. | solid circle)` (last line). In the `solid triangle` context, we observe 29 solid triangles and 33 striped triangles (among others in the actual lesson); in the `hollow triangle` context, we observe 2 striped squares and 0 hollow squares; and in the `solid circle` context, we observe 5 solid triangles.
 
 ### `settings`
 
