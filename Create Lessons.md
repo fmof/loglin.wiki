@@ -64,7 +64,9 @@ This example also demonstrates how feature names may contain any (ASCII) charact
 
 ### `theta`
 
-The `theta` file describes which features _to show to the user_. Like `observations`, this file is **tab-separated**. The three columns are:
+The `theta` file describes which features to define. Like `observations`, this file is **tab-separated**. Note that **every feature named in `observations` needs to be listed in `theta`!** 
+
+The three columns of this file are:
 
 1. context
 2. feature, the name of the feature, and
@@ -79,6 +81,6 @@ For example, here's the `theta` file for [lesson 1](https://github.com/fmof/logl
 The file format is anachronistic, and I haven't had the time to update the Javascript back-end. 
 
 * The context column should always be empty. This empty context is how _back-off_ is implemented.
+* The feature column provides the name of the feature.
 * The value column gives the "true" weights for each feature. Because we initially generated a number of the lessons from a maxent model, with known weights, I originally included this column as a "shortcut". However, as I said in [issue 22](https://github.com/fmof/loglin/issues/22), we should be to automatically find the weights given the counts. That said, this column _is still used_ to **generate new examples** (when you change the textbox value of `N = `, the number of observations in a context).
 
-This therefore, the features listed here are a subset of all features listed in the "features" column of the `observations` file. 
