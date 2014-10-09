@@ -19,7 +19,7 @@ The observations file has five tab-separated columns:
 4. features, and 
 5. visualization instructions. 
 
-This file provides a "conditional multinomial" view: each different _type_ of object is listed once, per conditioning context, with an associated count. Positions are given as  pairs (0-indexed). Here are the first two lines from lessons/1/observations, which describes a globally normalized model:
+This file provides a "conditional multinomial" view: each different _type_ of object is listed once, per conditioning context, with an associated count. Positions are given as  pairs (0-indexed). Here are the first two lines from [lessons/1/observations](https://github.com/fmof/loglin/blob/master/lessons/1/observations), which describes a globally normalized model:
 
 ```
 count   position        context features        visualization
@@ -30,6 +30,19 @@ count   position        context features        visualization
 The first line says that 30 instances of a `solid circle` (visualization) should appear in the first row and column (position = `0,0`). Both the `circle` and `solid` features fire. In contrast, the second line says that 15 instances of a `striped circle` should appear to the right of the solid circles (first row, second column; position = `0,1`).
 
 Here the context column is empty; however, there still need to be four tabs per line.
+
+For contrast, here is a sample `observations` file for a conditionally-normalized model (from [lessons/13/observations](https://github.com/fmof/loglin/blob/master/lessons/13/observations)):
+
+
+    count	position	context	features	visualization
+    4	0,0	triangle	solid	shape=triangle,fill=solid
+    5	0,1	triangle	striped	shape=triangle,fill=striped
+    6	0,2	triangle	hollow	shape=triangle,fill=hollow
+    100	0,0	circle	solid	shape=circle,fill=solid
+    0	0,0	pentagon	solid	shape=pentagon,fill=solid
+    0	0,1	pentagon	striped	shape=pentagon,fill=striped
+    0	0,2	pentagon	hollow	shape=pentagon,fill=hollow
+
 
 ### `settings`
 
