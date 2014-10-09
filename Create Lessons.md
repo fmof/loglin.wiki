@@ -21,11 +21,10 @@ The observations file has five tab-separated columns:
 
 This file provides a "conditional multinomial" view: each different _type_ of object is listed once, per conditioning context, with an associated count. Positions are given as  pairs (0-indexed). Here are the first two lines from [lessons/1/observations](https://github.com/fmof/loglin/blob/master/lessons/1/observations), which describes a globally normalized model:
 
-```
-count   position        context features        visualization
-30      0,0             circle,solid    shape=circle,fill=solid
-15      0,1             circle  shape=circle,fill=striped
-```
+    count   position        context features        visualization
+    30      0,0             circle,solid    shape=circle,fill=solid
+    15      0,1             circle  shape=circle,fill=striped
+
 
 The first line says that 30 instances of a `solid circle` (visualization) should appear in the first row and column (position = `0,0`). Both the `circle` and `solid` features fire. In contrast, the second line says that 15 instances of a `striped circle` should appear to the right of the solid circles (first row, second column; position = `0,1`).
 
