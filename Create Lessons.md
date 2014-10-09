@@ -5,7 +5,7 @@ There is a standard file format. Each lesson needs three files:
 
 1. `instructions.html`: what students should expect/try to do in this lesson
 2. `observations`: a tab-separated listing of type-level observations, including counts of that type and which features fire
-3. `settings:` a tab-separated listing of features and their optimal values
+3. `theta:` a tab-separated listing of features and their optimal values
 
 ### `instructions.html`
 The system injects the instruction HTML directly into the page. Therefore, instructions.html should be a partial HTML page, e.g., the top-level node is typically a `<div>`.
@@ -45,7 +45,7 @@ For contrast, here is a sample `observations` fragment for a conditionally-norma
 
 The fragment here defines three separate conditional distributions: `P(. | solid triangle)` (first two lines), `P(. | hollow triangle)` (next two), and `P(. | solid circle)` (last line). In the `solid triangle` context, we observe 29 solid triangles and 33 striped triangles (among others in the actual lesson); in the `hollow triangle` context, we observe 2 striped squares and 0 hollow squares; and in the `solid circle` context, we observe 5 solid triangles.
 
-### `settings`
+### `theta`
 
 ```
 context feature value
