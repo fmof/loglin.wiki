@@ -19,7 +19,7 @@ Each lesson is assumed to be in its own folder, typically under the top level [l
 }
 ```
 
-`lesson_order` allows you to select only certain lessons to be viewable.
+`lesson_order` allows you to select only certain lessons to be viewable.  It also allows you to change the order or insert new lessons into the sequence.
 
 ## Defining Lesson Material
 There is a standard file format. Each lesson needs three files:
