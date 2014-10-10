@@ -1,11 +1,11 @@
 ## Naming and Storing Lessons
-By default, each lesson is assumed to be in its own folder under the top level [lessons](https://github.com/fmof/loglin/tree/master/lessons) folder. Lesson folder names by default correspond to the order of the lessons: 
+Each lesson is assumed to be in its own folder, typically under the top level [lessons](https://github.com/fmof/loglin/tree/master/lessons) folder. *By default*, the lesson names are consecutive integers, which indicate the order of the lessons:
 
 * the first lesson is in [lessons/1/](https://github.com/fmof/loglin/tree/master/lessons/1)
 * the second lesson is in [lessons/2/](https://github.com/fmof/loglin/tree/master/lessons/2)
 * etc.
 
-This order is derived from a `lesson_order` array (possibly heterogeneous) defined in the global [lessons/settings.json](https://github.com/fmof/loglin/blob/master/lessons/settings.json) configuration file. (You can read more about configuration at [[Changing Tutorial Settings|Changing Tutorial Settings]].) The `i`th element of `lesson_order` is the name of the `i`th lesson. To get the default order, we set `lesson_order` to be:
+*In general,* however, the lesson order is derived from a `lesson_order` array (possibly heterogeneous) defined in the global [lessons/settings.json](https://github.com/fmof/loglin/blob/master/lessons/settings.json) configuration file. (You can read more about configuration at [[Changing Tutorial Settings|Changing Tutorial Settings]].) The `i`th element of `lesson_order` is the name of the `i`th lesson. To get the default order, we set `lesson_order` to be:
 
 ```json
 {
