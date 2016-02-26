@@ -13,7 +13,7 @@ Each observation needs a visualization directive to be displayed. Directives are
     * `striped`
     * `hollow`
 * images
-  - `shape`: set this to one of
+  - `shape`: set this to
     * `image`
   - `value`: set this to
     * the url (string) of the image to use, relative to the [top level index.html](https://github.com/fmof/loglin/blob/master/index.html)
